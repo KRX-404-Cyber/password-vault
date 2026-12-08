@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KRX_404 — Password Vault</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="rain"></canvas>
+<div class="scan"></div>
+<header class="top"><span class="logo">KRX_404<span class="cursor">_</span></span><span class="status"><i></i> VAULT LOCKED</span></header>
+<main>
+  <p class="hello">HELLO FRIEND.</p>
+  <h1><span class="line">Ton coffre-fort</span><br><span class="line pink">de mots de passe</span></h1>
+  <p class="typed"><span id="typed"></span><span class="caret">▌</span></p>
+
+  <section class="terminal" id="lock-screen">
+    <div class="term-head"><span></span><span></span><span></span><b>krx@vault:~</b></div>
+    <label for="master">> master_password --unlock</label>
+    <div class="row"><span class="prompt">$</span><input type="password" id="master" placeholder="Ton mot de passe maître..." autocomplete="off"><button id="unlock" type="button">OUVRIR 🔓</button></div>
+    <p class="hint">Première fois ? Choisis un mot de passe maître fort : il chiffre tout ton coffre. Si tu l'oublies, personne ne peut le récupérer — même pas moi.</p>
+    <p id="lock-msg"></p>
+    <p class="hint">> chiffrement AES-256-GCM, clé dérivée PBKDF2. Tout reste dans ton navigateur, rien n'est envoyé.</p>
+  </section>
+
+  <section class="terminal hidden" id="vault-screen">
+    <div class="term-head"><span></span><span></span><span></span><b>krx@vault:~</b><button id="lock" type="button">🔒 VERROUILLER</button></div>
+    <div class="search-row"><input id="search" placeholder="🔍 Rechercher un site, un identifiant..."><button id="gen" type="button">🎲 Générer</button></div>
+    <p id="gen-out"></p>
+    <form id="add-form">
+      <input id="site" placeholder="Site — ex: github.com" required>
+      <input id="user" placeholder="Identifiant / email" required>
+      <input id="pass" type="password" placeholder="Mot de passe" required>
+      <button type="submit">+ AJOUTER AU COFFRE</button>
+    </form>
+    <ul id="list"></ul>
+    <div class="tools">
+      <button id="export" type="button">⬇ Exporter le coffre chiffré</button>
+      <button id="import-btn" type="button">⬆ Importer une sauvegarde</button>
+      <input type="file" id="import-file" accept=".json" hidden>
+    </div>
+    <p class="hint">> astuce : ne mets jamais ton mot de passe maître dans le coffre lui-même.</p>
+  </section>
+
+  <footer><p>Par <strong>KRX_404</strong> — Dans l'ombre, je construis ma force. Le sommet, rien de moins.</p><p><a href="https://github.com/KRX-404-Cyber">github.com/KRX-404-Cyber</a></p></footer>
+</main>
+<script src="script.js"></script>
+</body>
+</html>
